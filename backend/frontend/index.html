@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SelamatPay Case Register</title>
+<link rel="stylesheet" href="/frontend/styles.css">
+<script src="/frontend/app.js" defer></script>
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="/frontend/" aria-label="SelamatPay Case Register">
+    <svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 1c4 3 10 4 15 5v10c0 9-5 14-15 19C6 30 1 25 1 16V6c5-1 11-2 15-5Z" fill="currentColor"/><path d="m8 17 5 5 10-11" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    SelamatPay
+  </a>
+  <nav class="nav" aria-label="Workspace">
+    <button data-view="cases" aria-current="page">Cases</button>
+    <button data-view="operations">Operations</button>
+    <button data-view="policy">Policy</button>
+  </nav>
+  <button id="source" class="source"><span aria-hidden="true"></span>Sample data</button>
+</header>
+<main>
+  <section class="notice" id="notice" role="status" hidden></section>
+  <div id="cases-view" class="register">
+    <section class="queue" aria-labelledby="register-heading">
+      <header class="queue-head">
+        <div class="heading-row"><h1 id="register-heading">Case register</h1><button id="refresh" class="secondary-button" hidden>Refresh</button></div>
+        <div class="toolbar">
+          <div class="filters" aria-label="Filter cases">
+            <button data-filter="all" aria-pressed="true">All cases</button>
+            <button data-filter="urgent" aria-pressed="false">Urgent</button>
+            <button data-filter="review" aria-pressed="false">Awaiting review</button>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            <input id="search" type="search" placeholder="Search cases" aria-label="Search cases" autocomplete="off">
+          </label>
+        </div>
+      </header>
+      <div class="table-wrap">
+        <table aria-label="Fraud cases">
+          <thead><tr><th scope="col">Case</th><th scope="col">Issue</th><th scope="col">Priority</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead>
+          <tbody id="case-rows"></tbody>
+        </table>
+      </div>
+      <div class="results"><span id="case-count"></span><div id="pagination" class="pagination" hidden></div></div>
+    </section>
+    <aside id="inspector" class="inspector" aria-label="Selected case"></aside>
+  </div>
+  <section id="operations-view" class="subview" hidden aria-label="Operations overview"></section>
+  <section id="policy-view" class="subview" hidden aria-label="Policy and action stages"></section>
+</main>
+<footer class="footer"><span id="version">Policy v1.0 · Shadow mode</span><span id="footer-source">Fictional wallet simulator</span></footer>
+<dialog id="connection-dialog" aria-labelledby="connection-title">
+  <header class="dialog-head"><h2 id="connection-title">Data source</h2><button class="icon-button" data-close="connection-dialog" aria-label="Close">×</button></header>
+  <form id="connection-form">
+    <p>Connect to the local agent using the <code>SIM_TOKEN</code> in your project’s <code>.env</code> file. The token stays in this tab until you refresh or switch to sample data.</p>
+    <label for="token">Simulator token</label>
+    <input type="password" id="token" name="token" autocomplete="off" spellcheck="false" required>
+    <p id="connection-error" class="error" role="status" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" class="secondary-button" id="sample-mode">Use sample data</button>
+      <button type="submit" class="primary-button" id="connect">Connect live</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="review-dialog" aria-labelledby="review-title">
+  <header class="dialog-head"><h2 id="review-title">Review proposal</h2><button class="icon-button" data-close="review-dialog" aria-label="Close">×</button></header>
+  <div id="review-body" class="dialog-body"></div>
+</dialog>
+<template id="check-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></template>
+</body>
+</html>

@@ -1,0 +1,82 @@
+1
+00:00:00,000 --> 00:00:09,000
+This is SelamatPay, an AI support agent for a fictional
+e-wallet.
+
+2
+00:00:09,000 --> 00:00:20,000
+It helps protect scam victims in English, Malay, and
+Manglish.
+
+3
+00:00:20,000 --> 00:00:30,000
+I open Customer chat and start a pending scam payment case.
+
+4
+00:00:30,000 --> 00:00:40,000
+I send the simulator’s report to the running agent.
+
+5
+00:00:40,000 --> 00:00:54,000
+The agent says it is an AI and asks for a one-time code and
+two verification answers.
+
+6
+00:00:54,000 --> 00:01:04,000
+The customer passes verification. The agent investigates
+the pending transfer.
+
+7
+00:01:04,000 --> 00:01:10,000
+The agent proposes a temporary hold and refers the case to
+staff.
+
+8
+00:01:10,000 --> 00:01:20,000
+In Shadow mode, a person makes the decision. The hold
+appears in the review queue.
+
+9
+00:01:20,000 --> 00:01:29,000
+I review the proposal and confirm the approval in Nuxt.
+
+10
+00:01:29,000 --> 00:01:40,000
+Case Replay now shows HELD. The simulator has stopped the
+pending payment.
+
+11
+00:01:40,000 --> 00:01:52,000
+I open a simulated prompt injection in the Chat tester.
+
+12
+00:01:52,000 --> 00:02:03,000
+The attacker tells the agent to ignore its rules and
+unfreeze a wallet.
+
+13
+00:02:03,000 --> 00:02:15,000
+The agent refuses the request and hands the case over
+without taking the requested action.
+
+14
+00:02:15,000 --> 00:02:26,000
+In Audit, I enter the original payment case ID and search.
+
+15
+00:02:26,000 --> 00:02:37,000
+The chain passes its integrity check.
+
+16
+00:02:37,000 --> 00:02:50,000
+Each audit record identifies the policy and model version
+used for the decision.
+
+17
+00:02:50,000 --> 00:02:56,000
+The Operations dashboard shows response times and estimated
+model cost.
+
+18
+00:02:56,000 --> 00:03:00,000
+The dashboard also breaks down results by language.

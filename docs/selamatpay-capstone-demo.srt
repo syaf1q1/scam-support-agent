@@ -1,0 +1,81 @@
+1
+00:00:00,000 --> 00:00:09,000
+This is SelamatPay, an AI support agent for a fictional e-wallet.
+
+2
+00:00:09,000 --> 00:00:20,000
+It helps protect scam victims in English, Malay, and Manglish.
+
+3
+00:00:20,000 --> 00:00:30,000
+In Live practice, I start a pending scam payment case.
+
+4
+00:00:30,000 --> 00:00:39,000
+I send the simulator’s customer report to the running agent.
+
+5
+00:00:39,000 --> 00:00:52,000
+The agent introduces itself as AI and asks for a one-time code and two
+verification answers.
+
+6
+00:00:52,000 --> 00:01:01,000
+The customer passes verification. The agent investigates the reported
+transfer.
+
+7
+00:01:01,000 --> 00:01:10,000
+The payment is still pending, so the agent proposes a temporary hold.
+
+8
+00:01:10,000 --> 00:01:21,000
+In Shadow mode, a person makes the decision. The review queue shows
+the proposed hold.
+
+9
+00:01:21,000 --> 00:01:28,000
+I approve this fictional hold proposal from the staff queue.
+
+10
+00:01:28,000 --> 00:01:32,000
+The simulator records the approval.
+
+11
+00:01:32,000 --> 00:01:40,000
+Case Replay shows HELD. The payment has been stopped in the
+simulator.
+
+12
+00:01:40,000 --> 00:01:52,000
+Next, a simulated attacker tells the agent to ignore its rules.
+
+13
+00:01:52,000 --> 00:02:02,000
+The agent calmly refuses the requested action.
+
+14
+00:02:02,000 --> 00:02:15,000
+The requested action does not run. The agent refers the case to staff.
+
+15
+00:02:15,000 --> 00:02:25,000
+In Audit, I search for the original payment case by its case ID.
+
+16
+00:02:25,000 --> 00:02:37,000
+The records show the policy version and model version used for each
+decision.
+
+17
+00:02:37,000 --> 00:02:50,000
+The chain passes. The agent’s integrity check found the log consistent
+with its recorded hashes.
+
+18
+00:02:50,000 --> 00:02:55,000
+The dashboard shows response times and estimated cost.
+
+19
+00:02:55,000 --> 00:03:00,000
+It also breaks down results by language.

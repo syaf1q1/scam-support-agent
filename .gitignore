@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+audit*.jsonl
+results_*.json
+results/
+runtime/
+selamatpay-sim-image.tar
+.venv/
+node_modules/
+.nuxt/
+.output/

@@ -1,0 +1,46 @@
+.monitor{max-width:1390px;padding-bottom:36px}
+.monitor-title{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:22px}
+.monitor-title p{color:var(--muted);margin-top:8px}
+.monitor-link{text-decoration:none;color:var(--blue);font-size:13px}
+.monitor-health{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:15px}
+.monitor-health article{display:grid;gap:3px;align-content:start;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:7px;padding:11px 14px}
+.monitor-health article span{font-size:12px;color:var(--muted);font-weight:680}
+.monitor-health article strong{display:flex;align-items:center;gap:6px;font-size:20px;line-height:1.25;color:var(--deep);overflow-wrap:anywhere}
+.monitor-health article small,.monitor-actions small{font-size:11px;color:var(--muted)}
+.health-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8c95a8;flex:none}
+.health-dot.online{background:#288351}
+.monitor-text-button{width:max-content;padding:0;background:none;border:0;color:var(--blue);font-weight:700;font-size:12px;text-align:left}
+.monitor-text-button:hover{text-decoration:underline}
+.monitor-notice{padding:8px 10px;margin-bottom:12px;border:1px solid var(--line);border-radius:5px}
+.monitor-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:14px;align-items:start}
+.monitor-grid .card{padding:0;overflow:hidden}
+.monitor-card-head{display:flex;align-items:center;gap:7px;min-height:49px;padding:10px 13px;border-bottom:1px solid var(--line);background:#e6effe}
+.monitor-card-head h2{margin:0}
+.monitor-runs .monitor-text-button{margin-left:auto}
+.monitor-tabs{display:flex;gap:5px;padding:8px 11px 0;border-bottom:1px solid var(--line)}
+.monitor-tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:7px 7px 9px;color:var(--muted);font-size:12px;font-weight:710;white-space:nowrap}
+.monitor-tabs button[aria-pressed="true"]{color:var(--blue);border-color:var(--blue)}
+.monitor-card-body{padding:14px}
+.monitor-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:10px}
+.monitor-fields label{display:grid;gap:3px;align-content:start;font-size:12px;font-weight:700}
+.monitor-fields input,.monitor-fields select{width:100%;min-width:0;border:1px solid #aabfdf;border-radius:5px;padding:7px 8px;background:#fff;color:var(--ink);font:13px var(--font)}
+.monitor-advanced{margin:12px 0 0;border:1px solid var(--line);border-radius:5px;background:#f7faff;padding:8px}
+.monitor-advanced summary,.monitor-checks summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--deep)}
+.monitor-advanced .monitor-fields{margin-top:8px}
+.monitor-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:13px}
+.monitor-actions button{font-size:13px}
+.monitor-stack{display:grid;gap:16px}
+.monitor-stack form+form{border-top:1px solid var(--line);padding-top:13px}
+.monitor-form h3{font-size:15px;margin:0 0 7px}
+.health-result{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--soft-line);margin-top:7px;flex-wrap:wrap;font-size:12px}
+.health-result span:last-child{color:var(--muted)}
+.monitor-empty{padding:14px;color:var(--muted);font-size:13px}
+.monitor-run-list{list-style:none;margin:0;max-height:535px;overflow:auto;padding:0}
+.monitor-run-list li{padding:10px 13px;border-bottom:1px solid var(--line)}
+.monitor-run-list li:last-child{border:0}
+.monitor-run-list small,.monitor-run-meta{color:var(--muted);font-size:11px}
+.monitor-run-title,.monitor-run-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.monitor-run-title strong{text-transform:capitalize;font-size:14px}
+.monitor-run-list progress{display:block;width:100%;height:10px;margin:5px 0;accent-color:var(--blue)}
+@media(max-width:760px){.monitor-grid{grid-template-columns:1fr}.monitor-title{align-items:flex-start;flex-wrap:wrap}.monitor-health{gap:6px}.monitor-health article{padding:8px}.monitor-health article strong{font-size:15px}.monitor-title p{font-size:13px}}
+.monitor-source:hover{background:none}

@@ -1,0 +1,4 @@
+# The agent service itself uses the Python standard library. The intent model uses LangChain.
+langchain-core==1.7.7
+langchain-openai==1.7.4
+pydantic==2.14.3

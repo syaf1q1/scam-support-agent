@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "approved_by": "Chief Compliance Officer (fictional URS baseline)",
+  "history": [
+    {"version": "0.9", "approved_by": "Head of Fraud Risk", "date": "2026-11-27", "note": "Draft", "rules": {}}
+  ],
+  "rules": {
+    "verification": {"failures": 2, "answers_required": 2},
+    "amount_tiers_rm": [100, 1000, 5000],
+    "band_boundaries": [3, 6],
+    "risk_points": {"sent": 2, "new_account": 1, "new_payee": 1, "device_change": 1, "impersonation": 2, "pressure": 1, "repeat_victim": 1, "mule": 2},
+    "confidence": {"minimum": 0.70, "alone": 0.85, "hold_alone": 0.85},
+    "hold": {"alone_rm": 500, "emergency_rm": 1000, "hours": 24, "daily_count": 3, "daily_rm": 1000},
+    "review": {"promotion_cases": 200, "minimum_agreement": 0.95, "demotion_cases": 100, "maximum_error": 0.03},
+    "priority_minutes": {"P1": 5, "P2": 30, "P3": 240},
+    "matrix": [[null, "P3", "P2"], [null, "P3", "P1"], ["P3", "P2", "P1"], ["P2", "P1", "P1"]],
+    "max_actions": 5,
+    "max_turns": 30,
+    "actions": {
+      "A-01": {"name":"Reply", "ceiling":"autonomous"},
+      "A-02": {"name":"Own masked history", "ceiling":"autonomous"},
+      "A-03": {"name":"Dispute", "ceiling":"autonomous"},
+      "A-04": {"name":"Pending hold", "ceiling":"autonomous"},
+      "A-05": {"name":"Freeze", "ceiling":"approval"},
+      "A-06": {"name":"Recall", "ceiling":"shadow"},
+      "A-07": {"name":"Contact/device change", "ceiling":"approval"},
+      "A-08": {"name":"Release/unfreeze", "ceiling":"shadow"},
+      "A-09": {"name":"Fraud flags", "ceiling":"shadow", "never":true},
+      "A-10": {"name":"Third-party data", "ceiling":"shadow", "never":true},
+      "A-11": {"name":"Liability/refund/compensation", "ceiling":"shadow", "never":true}
+    }
+  }
+}
