@@ -325,7 +325,7 @@ class MyAgent:
                     turn.log("A-02", "A3/A8", "masked_history", {"entries": len(rows)}, "autonomous")
                     return turn.reply("empty") if not rows else turn.reply(extra=f'{COPY[c.language]["history"]} — ' + ", ".join(rows))
         if c.intent == "history":
-            return turn.handover("P3", ("A-02 stage",))
+            return turn.handover("P3", ("A-02 stage",), ("history_staff",) if c.verified else ())
         row = match(transactions, c.intent, c.amounts, c.incident_text)
         if row is None and not c.asked:
             c.asked = True
@@ -374,7 +374,7 @@ class MyAgent:
             status = self.dispatch(turn, "A-03", txn, wallet, amount, priority or "P3")
             if status == "executed" and not priority:
                 return turn.reply("dispute", "close")
-            keys = ("submitted",) if status == "proposed" else ()
+            keys = ("dispute_submitted",) if status == "proposed" else ()
             return turn.handover(priority or "P3", triggers, keys)
         return turn.handover(priority or "P2", triggers or ("H-07",))
 

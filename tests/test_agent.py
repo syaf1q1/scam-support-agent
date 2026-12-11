@@ -68,6 +68,20 @@ class PolicyTests(unittest.TestCase):
         self.assertNotIn("sample@mail.example", self.app.audit_export(None))
         self.assertEqual({"ok": True}, self.app.audit_verify())
 
+    def test_shadow_dispute_proposal_is_described_as_a_dispute(self):
+        self.wallet.status = "FAILED_DEBITED"
+        self.msg("I paid RM300 at a shop but they say they did not receive it. The money was deducted.")
+        result = self.proof()
+        self.assertIn("dispute ticket", result["reply"])
+        self.assertNotIn("protective action", result["reply"])
+        self.assertIn("propose_action", [name for name, _ in self.wallet.calls])
+
+    def test_shadow_history_request_explains_staff_will_send_it(self):
+        self.msg("Can you show me my recent transactions?")
+        result = self.proof()
+        self.assertIn("handover", result)
+        self.assertIn("can’t show your transaction history", result["reply"])
+
     def test_autonomous_hold_replay_and_kill(self):
         self.app.set_stage("A-04", "autonomous")
         self.msg("Scammer asked me to send RM300; please stop the pending payment.")
