@@ -41,7 +41,7 @@ onBeforeUnmount(() => controller?.abort());
                 <h1 id="home-title">SelamatPay<br>workspace</h1>
                 <p>Run practice cases, review protective actions, and follow each decision through the audit trail.</p>
                 <div class="workspace-actions">
-                    <button class="workspace-hero-button" @click="emit('open', 'monitor')">Open case monitor <span aria-hidden="true">→</span></button>
+                    <button class="workspace-hero-button" @click="emit('open', 'monitor')">Practice tools <span aria-hidden="true">→</span></button>
                     <button class="workspace-hero-secondary" @click="emit('open', 'cases')">Browse cases</button>
                 </div>
             </div>

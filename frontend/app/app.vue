@@ -13,6 +13,7 @@ const views = [
     ["home", "Home"], ["cases", "Cases"], ["monitor", "Case monitor"], ["chat", "Customer chat"],
     ["review", "Review queue"], ["audit", "Audit"], ["operations", "Operations"], ["policy", "Policy"],
 ];
+const navigationViews = views.filter(([id]) => id !== "monitor");
 const sampleCases = ref(structuredClone(demoCases));
 let nextSampleId = 1050;
 
@@ -200,7 +201,7 @@ onBeforeUnmount(cancelRequest);
             SelamatPay
         </a>
         <nav class="nav" aria-label="Workspace">
-            <button v-for="[id, label] in views" :key="id" :aria-current="view === id ? 'page' : undefined" @click="navigate(id)">
+            <button v-for="[id, label] in navigationViews" :key="id" :aria-current="view === id ? 'page' : undefined" @click="navigate(id)">
                 {{ label }}
             </button>
         </nav>

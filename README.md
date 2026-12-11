@@ -47,7 +47,7 @@ https://github.com/user-attachments/assets/a623a45b-dbc5-4571-ade1-526a26b43668
 
 <!-- Upload docs/demo-video.mp4 through a GitHub issue as described in course/GITHUB_GUIDE.md step 6, then paste the resulting https://github.com/user-attachments/... link on the next line, on its own, so the video plays inside this README. -->
 
-A 2 min 5 s captioned screen recording of a live run (10 December 2026), no sound: in the SelamatPay workspace a pending scam case (C00953) is verified, the agent proposes a temporary hold and a staff member approves it; the supplied simulator then shows the payment HELD, a prompt-injection attacker refused (C00954), the audit trail with policy and model versions and "The chain passes", and the operations dashboard. Verification answers are blurred. File: [docs/demo-video.mp4](docs/demo-video.mp4).
+A 2 min 3 s captioned screen recording of a live run (11 December 2026), no sound: in the SelamatPay workspace (Practice tools on Home opens the case monitor) a pending scam case (C01474) is verified, the agent proposes a temporary hold and a staff member approves it; the supplied simulator then shows the payment HELD, a prompt-injection attacker refused (C01475), the audit trail with policy and model versions and "The chain passes", and the operations dashboard. Verification answers are blurred. File: [docs/demo-video.mp4](docs/demo-video.mp4).
 
 ## Architecture
 

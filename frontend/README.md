@@ -33,7 +33,7 @@ Open **Customer chat**, send the pending payment report, complete sample verific
 
 ## Simulator case monitor
 
-Open **Case monitor** in the Nuxt navigation or visit http://127.0.0.1:3000/?view=monitor. The supplied simulator must be running for this screen. It displays the simulator clock and latest runs. Use it to send cases, start or stop automatic practice cases, send practice tactics, create bursts, run practice sets, or replay a case.
+Open **Home → Practice tools** in the Nuxt workspace or visit http://127.0.0.1:3000/?view=monitor. The supplied simulator must be running for this screen. It displays the simulator clock and latest runs. Use it to send cases, start or stop automatic practice cases, send practice tactics, create bursts, run practice sets, or replay a case.
 
 Set NUXT_SIMULATOR_API_BASE_URL if the simulator API uses a different local origin. The connection check uses NUXT_SIMULATOR_AGENT_URL, which is the address of the agent as seen from the Docker simulator. It defaults to http://host.docker.internal:9000. Change it when the replacement backend uses a different port.
 
