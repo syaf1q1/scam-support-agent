@@ -10,3 +10,6 @@ selamatpay-sim-image.tar
 node_modules/
 .nuxt/
 .output/
+
+# hand-in file, submitted separately
+*_capstone4.txt
