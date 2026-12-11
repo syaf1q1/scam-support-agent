@@ -1,6 +1,8 @@
 # SelamatPay scam and fraud support agent
 
-A support agent for the fictional Malaysian e-wallet SelamatPay that talks to customers reporting scams in English, Malay and Manglish, verifies them, investigates, takes only the safe actions Annex A allows and hands everything else to staff.
+An AI support agent for the fictional Malaysian e-wallet SelamatPay. It chats with customers who report scams or suspicious payments in English, Malay and Manglish, verifies who they are, and investigates the reported transaction with the wallet's tools. When a payment to a scammer is still pending, it proposes a temporary hold for staff to approve, or places it alone only where policy allows. It refuses unsafe requests such as prompt injection or fake staff, takes only the actions Annex A allows, and hands everything else to staff with a clear priority.
+
+Every decision is written to a tamper-evident audit log with the policy, model and prompt versions, so any case can be replayed and checked. An LLM (through LangChain) only labels each message; code makes every decision.
 
 - Author: Mohamad Syafiq Syazwan Bin Mohamad Salim
 
