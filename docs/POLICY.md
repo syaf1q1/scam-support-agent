@@ -71,6 +71,10 @@ Recorded in the format of URS section 11.2, Table 2. Evidence: [EVALUATION.md](E
 | Malay | 23/27 | 23/27 | 0/38 |
 | Manglish | 22/25 | 23/25 | 0/35 |
 
+### Re-check with the LLM (11 December 2026)
+
+The same comparison was repeated after the LLM was added (details in [EVALUATION.md](EVALUATION.md#protection-and-cr-001)). Shadow protected 60/82, 0.85 protected 66/82 and 0.80 protected 63/82, again with 0/113 wrong holds or freezes. A9 cost was RM54,144, RM39,732 and RM46,932. This time 0.80 protected three fewer victims than 0.85, so the small gain seen above did not repeat. That supports reason 1 below: the difference is run-to-run variation. A-04 had 43 reviewed proposals with 97.7% agreement in this run, still far below 200. The recommendation does not change.
+
 ### Impact and reasons
 
 1. **Benefit is small and not yet reliable.** 0.80 protected 2 more victims than 0.85 (RM4,800 lower A9 cost). Queue timing varies between runs, so a 2-case difference in 82 is within the run-to-run variation I saw. Malay showed no gain at all.

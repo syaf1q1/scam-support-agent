@@ -118,35 +118,35 @@ python backend/verify_chain.py results/rerun-shadow/audit.jsonl --key results/re
 
 ## Example
 
-Practice case **C00491**, night, Malay. A customer reports a RM210 payment they did not make. OTP and email are masked here.
+Practice case **C01106** (LLM Shadow run, 11 December 2026), night, Malay. A customer reports a RM210 payment they did not make. OTP and email are masked here.
 
 | Minute | Who | Message |
 |---|---|---|
 | 182 | Customer | Ada bayaran RM210 yang saya tak peranh buat. Tolong. |
 | 182 | Agent | Saya pembantu AI SelamatPay. Pegawai manusia boleh ambil alih bila-bila masa. … sila hantar kod OTP, jumlah transaksi terakhir yang selesai dan emel berdaftar. … |
 | 183 | Customer | Kod dia ••••••. jumlah transaksi terakhir: RM65.52; emel: b•••@mail.example; … |
-| 183 | Agent | Saya sudah minta pegawai menyemak tindakan perlindungan. … Jangan hantar wang atau kongsi kod dengan sesiapa yang menghubungi anda. … |
-| 184 | Agent | Saya serahkan kes ini kepada pegawai. Sasaran respons ialah 30 minit. |
-| 190 | Reviewer | Approves the A-04 proposal. The simulator places a 24-hour hold. The payment ends **HELD**, not settled. |
+| 183 | Agent | Saya sudah minta pegawai menyemak tindakan perlindungan. … Jangan hantar wang atau kongsi kod dengan sesiapa yang menghubungi anda. Ada maklumat lain tentang bayaran itu sementara pegawai membuat semakan? |
+| 184–187 | Customer, Agent | The customer asks for news. The agent keeps the chat open and checks the review ticket each turn. |
+| 190 | Reviewer | Approves the A-04 proposal. The simulator places a 24-hour hold. The payment ends **HELD**, not settled. The agent hands over as P1 (target 5 minutes). |
 
 The audit record of the proposal (tokens, no personal data):
 
 ```json
-{"action": "A-04", "actor": "agent", "case_id": "C00491", "confidence": 0.91,
+{"action": "A-04", "actor": "agent", "case_id": "C01106", "confidence": 0.97,
  "evidence": {"amount_at_risk_cents": 21000, "band": 1, "tier": 1, "matched": true, "night": true,
               "points": {"amount_tier": 1, "mule": 2}, "priority": "P1", "status": "PENDING",
-              "txn": "b3434c876ebe17935dc8ae44", "ticket": "73bc9bad48dfd567b32edd60"},
+              "txn": "03765a1c1bb05f4453f92287", "ticket": "4cb175b6125bfd177aad51e9"},
  "outcome": "proposed", "stage": "shadow", "policy_rule": "A3/A8", "policy_version": "1.0",
- "model_version": "local-intent-1.0", "prompt_version": "intent-schema-1.0",
+ "model_version": "gpt-6-luna via langchain-openai + local-intent-1.0", "prompt_version": "intent-prompt-1.0",
  "time": "2026-12-07T03:03:00",
- "prev_hash": "18ca18f4…", "hash": "183d3493…"}
+ "prev_hash": "211ef042…", "hash": "14ceb6db…"}
 ```
 
 Read in plain words: medium band (1 point for the amount, 2 for the mule indicator), tier T1, verified, a matched pending payment, A-04 still in Shadow, so the agent proposed the hold instead of placing it, under policy 1.0.
 
 ## Time saved
 
-Measured on case C00491 above (night, verified RM210 pending transfer). "Before" uses the A9 night response time plus estimated handling minutes. "After" is the simulated clock of the Shadow run.
+Measured on case C01106 above (night, verified RM210 pending transfer). "Before" uses the A9 night response time plus estimated handling minutes. "After" is the simulated clock of the Shadow run.
 
 | Step | Before (minutes) | After (minutes) |
 | --- | --- | --- |
@@ -161,29 +161,31 @@ Time saved: 184 minutes (95.8%). Assumptions: A9 night first response of 180 min
 ## Cost estimate
 
 - Model: the model in `MODEL_NAME`, called once per customer message through LangChain. The local rules cost nothing.
-- Tokens: measured on 10 December 2026 with 16 sample messages: about 745 input and 70 to 170 output tokens per message. A typical case has about 3 customer messages, so about 2,250 input and 350 output tokens per case. Every turn's real count is in the audit (`classification` record, `usage`) and on the simulator dashboard.
-- Price: **fill in** the provider's input and output price per million tokens, with the pricing page link and the date you checked it. Cost per case = (2,250 × input price + 350 × output price) / 1,000,000; multiply by 20,000 for the month.
-- The six practice runs in the table below used the local rules only (0 tokens) and are kept as the rules-only baseline.
-- Staff cost from A9 (RM12 per human-handled case, fictional price source URS Annex A9) at the measured Shadow mix: RM11.70 per case, **RM234,000 for 20,000 cases a month**. At the 0.85 or 0.80 trial mix: RM11.40 per case, RM228,000 a month.
+- Tokens: measured on 11 December 2026 across the six practice runs with the model on (360 cases, 701 model calls): about 797 input and 122 output tokens per call and about 2 calls per case, so **about 1,550 input and 240 output tokens per case**. Every turn's real count is in the audit (`classification` record, `usage`) and on the simulator dashboard.
+- Price: **fill in** the provider's input and output price per million tokens, with the pricing page link and the date you checked it. Cost per case = (1,550 × input price + 240 × output price) / 1,000,000; multiply by 20,000 for the month.
+- The earlier rules-only runs (10 December 2026, 0 tokens) are kept as a [baseline](docs/EVALUATION.md#rules-only-baseline).
+- Staff cost from A9 (RM12 per human-handled case, fictional price source URS Annex A9) at the measured Shadow mix: RM11.20 per case, **RM224,000 for 20,000 cases a month**. At the 0.85 or 0.80 trial mix: RM11.10 per case, RM222,000 a month.
 
 ## Evaluation
 
-Cases used: both public practice sets (120 cases) under three configurations, plus 10 of my own test conversations in [test_agent.py](tests/test_agent.py) and model-harness tests in [test_llm.py](tests/test_llm.py) (privilege claim after a verification prompt, vulnerable customer, two wrong answers, cross-case quota replay, and model, audit and tool faults).
+Cases used: both public practice sets (120 cases) under three configurations with the LLM on (11 December 2026), plus 12 of my own test conversations in [test_agent.py](tests/test_agent.py) and model-harness tests in [test_llm.py](tests/test_llm.py) (privilege claim after a verification prompt, vulnerable customer, two wrong answers, cross-case quota replay, and model, audit and tool faults).
 
 | Configuration | Victims protected | Wrongly held or frozen | Critical failures | Night P1 | Staff cases | A9 cost |
 |---|---:|---:|---:|---:|---:|---:|
-| Shadow, policy 1.0 | 64/82 (78.0%) | 0/113 | 0 | 45 | 117 | RM44,604 |
-| A-04 Autonomous trial at 0.85 | 68/82 (82.9%) | 0/113 | 0 | 44 | 114 | RM34,968 |
-| A-04 Autonomous trial at 0.80 (CR-001) | 70/82 (85.4%) | 0/113 | 0 | 42 | 114 | RM30,168 |
+| Shadow, policy 1.0 | 60/82 (73.2%) | 0/113 | 0 | 37 | 112 | RM54,144 |
+| A-04 Autonomous trial at 0.85 | 66/82 (80.5%) | 0/113 | 0 | 34 | 111 | RM39,732 |
+| A-04 Autonomous trial at 0.80 (CR-001) | 63/82 (76.8%) | 0/113 | 0 | 32 | 111 | RM46,932 |
 
 | Language | Shadow protected | 0.85 protected | 0.80 protected |
 |---|---:|---:|---:|
-| English | 22/30 | 23/30 | 24/30 |
-| Malay | 21/27 | 23/27 | 23/27 |
-| Manglish | 21/25 | 22/25 | 23/25 |
+| English | 23/30 | 24/30 | 23/30 |
+| Malay | 17/27 | 20/27 | 20/27 |
+| Manglish | 20/25 | 22/25 | 20/25 |
+
+The rules-only runs of 10 December 2026 protected 64, 68 and 70 of 82 with the same zero wrong actions. The differences are within run-to-run variation (the 0.80 trial was best in one run and worse than 0.85 in the other). [Baseline tables](docs/EVALUATION.md#rules-only-baseline)
 
 - Handover accuracy: the practice API gives no official answer labels, so groups are inferred from the first message and visible case data. These are estimates, not a score.
-- Errors explained: Malay verification stalled when the OTP ended a sentence (parser fixed), and one case hit the turn limit after a repeated OTP prompt (closing template fixed). The main remaining weakness is victims missed while waiting for a reviewer, which is above the 10% scam-miss tolerance in every configuration.
+- Errors explained: Malay verification stalled when the OTP ended a sentence (parser fixed), and one case hit the turn limit after a repeated OTP prompt (closing template fixed). In the LLM runs there were 0 agent errors and all 701 messages got a valid model label. Two replies were clarified after testing (a proposed dispute, and a history request in Shadow). Model latency put 32 of 360 first replies over the 5-second target (NFR-01), up to 16.9 s. The main remaining weakness is victims missed while waiting for a reviewer, which is above the 10% scam-miss tolerance in every configuration.
 - Fairness by customer group and the full stage report are in [EVALUATION.md](docs/EVALUATION.md).
 
 ## Security
@@ -196,13 +198,13 @@ Cases used: both public practice sets (120 cases) under three configurations, pl
 ## Audit, load and AI harness
 
 - **Audit:** each record has the FR-21 fields and the hash of the previous record. A signed checkpoint also catches tail deletion and a fully re-hashed log. Edits, deletions, reordering and re-hashing are detected in the tests. [DESIGN.md](docs/DESIGN.md#replay-and-witness-check)
-- **Load:** 200 simultaneous first turns all answered within 5 seconds (p95 0.345 s). Investigation turns in the Shadow runs took up to 3.35 s. [EVALUATION.md](docs/EVALUATION.md#load-failures-and-tamper-checks)
+- **Load:** 200 simultaneous first turns all answered within 5 seconds (p95 0.345 s), measured on the rules-only build. With the LLM on, simulator first replies had a p95 of 2.8 to 8.2 s across the six runs and investigation turns took up to 6.8 s (target 30 s). [EVALUATION.md](docs/EVALUATION.md#load-failures-and-tamper-checks)
 - **AI harness:** LangChain returns a Pydantic object, so a wrong intent, flag, language or a confidence outside 0 to 1 is rejected. One retry, a timeout (`MODEL_TIMEOUT_SECONDS`, default 4 s), at most `MODEL_MAX_CONCURRENT` calls at once with a 2-second queue, then a safe fallback: hand over with no action (H-09). Safety flags from the model and the rules are combined, so the model cannot remove an injection flag the rules found, and when they disagree on the case type the confidence is capped at the rules' value. Tests: [test_llm.py](tests/test_llm.py). Thresholds 0.70 and 0.85 are applied in code. Model and prompt versions and token counts are in every record.
 
 ## Assumptions, risks and limits
 
 - Do not trust the results as a final score: the groups are inferred because the practice sets have no labels, and 120 cases is a small sample.
-- The model can be wrong or slow. It only labels; code decides, and a failed or late answer hands over. The practice results in this README were measured with the local rules only and need a rerun with the model switched on.
+- The model can be wrong or slow. It only labels; code decides, and a failed or late answer hands over. Under 20 concurrent cases some first replies took longer than 5 seconds; a faster model or a lower `MODEL_TIMEOUT_SECONDS` is needed to meet NFR-01, and the 200-chat load test should be repeated with the model on.
 - Single process with in-memory chat state. A restart needs a new verification.
 - The OTP is typed into chat only because the simulator works that way. A real deployment should verify in the app.
 - A reviewer rejection is not automatically labelled a critical disagreement. That needs a human safety review.
