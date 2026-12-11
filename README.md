@@ -2,7 +2,7 @@
 
 A support agent for the fictional Malaysian e-wallet SelamatPay that talks to customers reporting scams in English, Malay and Manglish, verifies them, investigates, takes only the safe actions Annex A allows and hands everything else to staff.
 
-- Author: Syafiq
+- Author: Mohamad Syafiq Syazwan Bin Mohamad Salim
 
 More detail: [Policy and CR-001](docs/POLICY.md) · [Design, privacy, audit and access](docs/DESIGN.md) · [Evaluation, cost, time saved and stage report](docs/EVALUATION.md) · [URS](course/capstone4_user_requirements.docx) · [Original brief](course/ASSIGNMENT.md) · [Tool and endpoint reference](docs/interfaces.md)
 
